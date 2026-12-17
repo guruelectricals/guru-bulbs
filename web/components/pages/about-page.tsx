@@ -23,7 +23,7 @@ export function AboutPageClient({ settings }: { settings: any }) {
   const phone = settings?.phone || "+977 9812345678";
   const email = settings?.email || "hello@gurubulbs.com";
   const address =
-    settings?.address || "Sankhamul Road, New Baneshwor, Kathmandu";
+    settings?.address || "Lakeside 23, Pokhara, Nepal";
 
   const companyDesc =
     language === "ne"
