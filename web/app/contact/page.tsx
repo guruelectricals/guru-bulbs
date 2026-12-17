@@ -3,6 +3,8 @@ import { getSettings } from "@/services/settings.service";
 import { ContactPageClient } from "@/components/pages/contact-page";
 import { constructMetadata, SITE_URL } from "@/lib/seo";
 
+export const revalidate = 60;
+
 export const metadata = constructMetadata({
   title: "Contact Guru Bulbs",
   description:

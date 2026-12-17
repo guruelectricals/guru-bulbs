@@ -12,9 +12,7 @@ import { ContactForm } from "@/components/contact-form";
 import { useLanguage } from "@/providers/language-provider";
 import { CONTACT_FAQS } from "@/lib/constants";
 
-const MAP_LAT = 27.6899;
-const MAP_LNG = 85.3346;
-const MAP_EMBED_SRC = `https://www.google.com/maps?q=${MAP_LAT},${MAP_LNG}&z=16&output=embed`;
+const DEFAULT_ADDRESS = "Lakeside 23, Pokhara, Nepal";
 
 export function ContactPageClient({ settings }: { settings: Settings | null }) {
   const { language, t } = useLanguage();
@@ -25,8 +23,10 @@ export function ContactPageClient({ settings }: { settings: Settings | null }) {
   const phone = settings?.phone || "+977 9812345678";
   const secondaryPhone = settings?.secondaryPhone;
   const address = isNe
-    ? (settings?.addressNe || settings?.address || "Sankhamul Road, New Baneshwor, Kathmandu, Nepal")
-    : (settings?.address || "Sankhamul Road, New Baneshwor, Kathmandu, Nepal");
+    ? (settings?.addressNe || settings?.address || DEFAULT_ADDRESS)
+    : (settings?.address || DEFAULT_ADDRESS);
+  const mapQuery = settings?.address?.trim() || DEFAULT_ADDRESS;
+  const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
   const businessHours = isNe
     ? (settings?.businessHoursNe || "आइत - शुक्र: बिहान ९:०० - साँझ ६:०० (शनिबार: बन्द)")
     : (settings?.businessHours || "Sun - Fri: 9:00 AM - 6:00 PM (Saturday: Closed)");
@@ -196,7 +196,7 @@ export function ContactPageClient({ settings }: { settings: Settings | null }) {
             <div className="relative w-full aspect-[21/9] min-h-[320px] overflow-hidden rounded-2xl border border-amber-500/15">
               <iframe
                 title="Guru Bulbs Location"
-                src={MAP_EMBED_SRC}
+                src={mapEmbedSrc}
                 className="absolute inset-0 h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

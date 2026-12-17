@@ -27,7 +27,7 @@ export function Footer({ branding }: { branding?: SiteBranding } = {}) {
   const phone = activeBranding.phone || "+977 9812345678";
   const email = activeBranding.email || "hello@gurubulbs.com";
   const address =
-    activeBranding.address || "Sankhamul Road, New Baneshwor\nKathmandu, Nepal";
+    activeBranding.address || "Lakeside 23\nPokhara, Nepal";
 
   const description =
     language === "ne"
