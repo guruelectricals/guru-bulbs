@@ -7,3 +7,5 @@ Now you can do the following things:
 - [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
 - [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
 - [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+
+Products can be added from the Studio's create menu. Deleting a product also removes it from other products' recommendation lists; if it is referenced anywhere else, Studio will show which documents need attention instead of deleting those references automatically.
