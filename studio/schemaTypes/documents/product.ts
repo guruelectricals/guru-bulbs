@@ -341,6 +341,8 @@ export const productType = defineType({
       of: [
         {
           type: "reference",
+          // Related products are optional recommendations and should not block deletion.
+          weak: true,
           to: [
             {
               type: "product",
