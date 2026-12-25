@@ -24,6 +24,7 @@ export const translations = {
     // Navigation & Common
     home: "Home",
     products: "Products",
+    priceList: "Pricelist",
     dealership: "Dealership",
     services: "Services",
     resources: "Resources",
@@ -380,6 +381,7 @@ export const translations = {
     // Navigation & Common
     home: "होम",
     products: "उत्पादनहरू",
+    priceList: "मूल्य सूची",
     dealership: "डिलरशिप",
     services: "सेवाहरू",
     resources: "स्रोतहरू",

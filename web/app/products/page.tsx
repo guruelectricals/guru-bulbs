@@ -66,6 +66,7 @@ type DisplayProduct = {
   productCode: string;
   categorySlug: string;
   categoryTitle: string;
+  categoryCode: string;
   price: number | string;
   originalPrice?: number | string;
   discountLabel?: string;
@@ -127,6 +128,7 @@ export default async function Products({
       productCode: p.productCode || "GB-LED",
       categorySlug: p.category?.slug?.current || "",
       categoryTitle: p.category?.title || "LED Bulbs",
+      categoryCode: p.category?.code || "",
       price: extractStartingPrice(p) ?? p.startingPrice ?? p.price ?? 0,
       originalPrice: p.originalPrice,
       discountLabel: p.discountLabel,
@@ -155,7 +157,14 @@ export default async function Products({
     };
   });
 
-  const allProductsList = fetchedProducts;
+  const allProductsList = fetchedProducts.sort((a, b) =>
+    a.categoryCode.localeCompare(b.categoryCode, "en", {
+      sensitivity: "base",
+    }) ||
+    a.categoryTitle.localeCompare(b.categoryTitle, "en", {
+      sensitivity: "base",
+    }),
+  );
 
   // APPLY MULTI-CRITERIA FILTERS
   let visibleProducts = allProductsList.filter((product) => {
@@ -199,10 +208,16 @@ export default async function Products({
       visibleProducts={visibleProducts}
       allProductsCount={allProductsList.length}
       selectedCategoryTitle={selectedCategoryTitle}
-      sanityCategories={sanityCategories.map((c) => ({
-        slug: c.slug?.current || "",
-        title: c.title,
-      }))}
+      sanityCategories={sanityCategories
+        .map((c) => ({
+          slug: c.slug?.current || "",
+          title: c.title,
+          code: c.code || "",
+        }))
+        .sort((a, b) =>
+          a.code.localeCompare(b.code, "en", { sensitivity: "base" }) ||
+          a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+        )}
     />
   );
 }

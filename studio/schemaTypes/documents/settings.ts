@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const settingsType = defineType({
   name: "settings",
@@ -26,6 +26,10 @@ export const settingsType = defineType({
     {
       name: "business",
       title: "Business",
+    },
+    {
+      name: "pricing",
+      title: "Price List",
     },
     {
       name: "footer",
@@ -435,6 +439,90 @@ export const settingsType = defineType({
 
 
 
+
+    defineField({
+      name: "commercialTermsTitle",
+      title: "Commercial Terms Heading",
+      type: "string",
+      group: "pricing",
+      initialValue: "Commercial Terms & Warranty Guarantees",
+    }),
+
+    defineField({
+      name: "commercialTermsTitleNe",
+      title: "Commercial Terms Heading (Nepali)",
+      type: "string",
+      group: "pricing",
+      initialValue: "व्यावसायिक सर्तहरू र वारेन्टी ग्यारेन्टी",
+    }),
+
+    defineField({
+      name: "commercialTerms",
+      title: "Commercial Terms",
+      type: "array",
+      group: "pricing",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Term Title (English)",
+              type: "string",
+            }),
+            defineField({
+              name: "titleNe",
+              title: "Term Title (Nepali)",
+              type: "string",
+            }),
+            defineField({
+              name: "description",
+              title: "Description (English)",
+              type: "text",
+              rows: 3,
+            }),
+            defineField({
+              name: "descriptionNe",
+              title: "Description (Nepali)",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "title",
+              subtitle: "description",
+            },
+          },
+        }),
+      ],
+      initialValue: [
+        {
+          title: "Immediate Replacement Warranty",
+          titleNe: "तत्काल सट्टा वारेन्टी",
+          description:
+            "Any product failing within the 2-year warranty period qualifies for instant over-the-counter replacement at authorized Guru Bulbs dealers nationwide.",
+          descriptionNe:
+            "२ वर्षको वारेन्टी अवधिभित्र बिग्रिएको कुनै पनि उत्पादन देशभरका अधिकृत गुरु बल्ब डिलरहरूमा तत्काल साट्न सकिन्छ।",
+        },
+        {
+          title: "VAT-Inclusive & Transparent",
+          titleNe: "भ्याट समावेश र पारदर्शी",
+          description:
+            "All prices listed in our official rate schedule include VAT with official Government tax invoices supplied to all trade partners.",
+          descriptionNe:
+            "हाम्रो आधिकारिक मूल्य दर सूचीमा उल्लेखित सबै मूल्यहरूमा भ्याट समावेश छ।",
+        },
+        {
+          title: "Nationwide Express Logistics",
+          titleNe: "देशभरि द्रुत ढुवानी",
+          description:
+            "Orders over रु 25,000 qualify for subsidized freight to Pokhara, Biratnagar, Narayangarh, and Butwal.",
+          descriptionNe:
+            "रु २५,००० भन्दा बढीका अर्डरहरूमा पोखरा, विराटनगर, नारायणगढ र बुटवलका लागि विशेष ढुवानी छुट उपलब्ध छ।",
+        },
+      ],
+    }),
 
     defineField({
       name: "companyProfile",
