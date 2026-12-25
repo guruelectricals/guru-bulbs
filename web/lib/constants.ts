@@ -10,6 +10,7 @@ export type NavItem = {
 export const NAV_LINKS: readonly NavItem[] = [
   { href: "/", labelKey: "home", defaultLabel: "Home" },
   { href: "/products", labelKey: "products", defaultLabel: "Products", hasDropdown: true },
+  { href: "/price-list", labelKey: "priceList", defaultLabel: "Pricelist" },
   { href: "/dealership", labelKey: "dealership", defaultLabel: "Dealership" },
   { href: "/services", labelKey: "services", defaultLabel: "Services" },
   { href: "/resources", labelKey: "resources", defaultLabel: "Resources", hasDropdown: true },

@@ -39,7 +39,7 @@ export function ProductsPageClient({
   visibleProducts: DisplayProduct[];
   allProductsCount: number;
   selectedCategoryTitle?: string;
-  sanityCategories?: { slug: string; title: string }[];
+  sanityCategories?: { slug: string; title: string; code: string }[];
 }) {
   const { language, t } = useLanguage();
 
