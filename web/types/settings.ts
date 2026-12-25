@@ -3,6 +3,14 @@ import type {
   SocialLink,
 } from "./common";
 
+export interface CommercialTerm {
+  _key?: string;
+  title?: string;
+  titleNe?: string;
+  description?: string;
+  descriptionNe?: string;
+}
+
 export interface Settings {
   _id: string;
   companyName: string;
@@ -59,5 +67,8 @@ export interface Settings {
   essentialCookiesLabel?: string;
   acceptAllCookiesLabel?: string;
   privacyPolicyUrl?: string;
+  commercialTermsTitle?: string;
+  commercialTermsTitleNe?: string;
+  commercialTerms?: CommercialTerm[];
   socialLinks?: SocialLink[];
 }

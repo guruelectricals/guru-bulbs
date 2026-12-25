@@ -81,17 +81,19 @@ export function PriceListTable({ products }: { products: PriceListProduct[] }) {
 
   // ── Derived category list ─────────────────────────────────────────────────
   const categories = React.useMemo(() => {
-    const seen = new Map<string, { title: string; code: string; order: number }>();
+    const seen = new Map<string, { title: string; code: string }>();
     products.forEach((p) => {
       if (!seen.has(p.categorySlug)) {
         seen.set(p.categorySlug, {
           title: p.categoryTitle,
           code: p.categoryCode ?? "",
-          order: p.categoryDisplayOrder ?? 99,
         });
       }
     });
-    return Array.from(seen.entries()).sort((a, b) => a[1].order - b[1].order);
+    return Array.from(seen.entries()).sort((a, b) =>
+      a[1].code.localeCompare(b[1].code, "en", { sensitivity: "base" }) ||
+      a[1].title.localeCompare(b[1].title, "en", { sensitivity: "base" }),
+    );
   }, [products]);
 
   // ── Filtered products ─────────────────────────────────────────────────────
@@ -131,7 +133,11 @@ export function PriceListTable({ products }: { products: PriceListProduct[] }) {
       }
       map.get(p.categorySlug)!.products.push(p);
     });
-    return Array.from(map.values());
+    return Array.from(map.values()).sort(
+      (a, b) =>
+        a.code.localeCompare(b.code, "en", { sensitivity: "base" }) ||
+        a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+    );
   }, [filteredProducts]);
 
   return (

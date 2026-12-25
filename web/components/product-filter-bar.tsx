@@ -34,7 +34,7 @@ const chipClass = (active: boolean) =>
 export function ProductFilterBar({
   sanityCategories = [],
 }: {
-  sanityCategories?: { slug: string; title: string }[];
+  sanityCategories?: { slug: string; title: string; code: string }[];
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -96,10 +96,16 @@ export function ProductFilterBar({
 
   const categoryOptions = [
     { value: "all", label: ne ? "सबै उत्पादनहरू" : "All Products" },
-    ...sanityCategories.map((category) => ({
-      value: category.slug,
-      label: t(category.title as TranslationKey) || category.title,
-    })),
+    ...[...sanityCategories]
+      .sort(
+        (a, b) =>
+          a.code.localeCompare(b.code, "en", { sensitivity: "base" }) ||
+          a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+      )
+      .map((category) => ({
+        value: category.slug,
+        label: t(category.title as TranslationKey) || category.title,
+      })),
   ];
 
   const wattageOptions = [

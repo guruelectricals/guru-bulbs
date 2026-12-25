@@ -9,8 +9,48 @@ import {
   type PriceListProduct,
 } from "@/components/price-list-table";
 import { useLanguage } from "@/providers/language-provider";
+import type { CommercialTerm } from "@/types/settings";
 
-export function PriceListPageClient({ products }: { products: PriceListProduct[] }) {
+const DEFAULT_COMMERCIAL_TERMS: CommercialTerm[] = [
+  {
+    title: "Immediate Replacement Warranty",
+    titleNe: "तत्काल सट्टा वारेन्टी",
+    description:
+      "Any product failing within the 2-year warranty period qualifies for instant over-the-counter replacement at authorized Guru Bulbs dealers nationwide.",
+    descriptionNe:
+      "२ वर्षको वारेन्टी अवधिभित्र बिग्रिएको कुनै पनि उत्पादन देशभरका अधिकृत गुरु बल्ब डिलरहरूमा तत्काल साट्न सकिन्छ।",
+  },
+  {
+    title: "VAT-Inclusive & Transparent",
+    titleNe: "भ्याट समावेश र पारदर्शी",
+    description:
+      "All prices listed in our official rate schedule include VAT with official Government tax invoices supplied to all trade partners.",
+    descriptionNe:
+      "हाम्रो आधिकारिक मूल्य दर सूचीमा उल्लेखित सबै मूल्यहरूमा भ्याट समावेश छ।",
+  },
+  {
+    title: "Nationwide Express Logistics",
+    titleNe: "देशभरि द्रुत ढुवानी",
+    description:
+      "Orders over रु 25,000 qualify for subsidized freight to Pokhara, Biratnagar, Narayangarh, and Butwal.",
+    descriptionNe:
+      "रु २५,००० भन्दा बढीका अर्डरहरूमा पोखरा, विराटनगर, नारायणगढ र बुटवलका लागि विशेष ढुवानी छुट उपलब्ध छ।",
+  },
+];
+
+export function PriceListPageClient({
+  products,
+  showDealershipCatalogue = false,
+  commercialTermsTitle,
+  commercialTermsTitleNe,
+  commercialTerms,
+}: {
+  products: PriceListProduct[];
+  showDealershipCatalogue?: boolean;
+  commercialTermsTitle?: string;
+  commercialTermsTitleNe?: string;
+  commercialTerms?: CommercialTerm[];
+}) {
   const { language, t } = useLanguage();
 
   const getLocalizedHref = (href: string) => {
@@ -52,20 +92,9 @@ export function PriceListPageClient({ products }: { products: PriceListProduct[]
     },
   ];
 
-  const commercialTerms = [
-    {
-      title: language === "ne" ? "तत्काल सट्टा वारेन्टी" : "Immediate Replacement Warranty",
-      body: language === "ne" ? "२ वर्षको वारेन्टी अवधिभित्र बिग्रिएको कुनै पनि उत्पादन देशभरका अधिकृत गुरु बल्ब डिलरहरूमा तत्काल साट्न सकिन्छ।" : "Any product failing within the 2-year warranty period qualifies for instant over-the-counter replacement at authorized Guru Bulbs dealers nationwide.",
-    },
-    {
-      title: language === "ne" ? "भ्याट समावेश र पारदर्शी" : "VAT-Inclusive & Transparent",
-      body: language === "ne" ? "हाम्रो आधिकारिक मूल्य दर सूचीमा उल्लेखित सबै मूल्यहरूमा भ्याट समावेश छ।" : "All prices listed in our official rate schedule include VAT with official Government tax invoices supplied to all trade partners.",
-    },
-    {
-      title: language === "ne" ? "देशभरि द्रुत ढुवानी" : "Nationwide Express Logistics",
-      body: language === "ne" ? "रु २५,००० भन्दा बढीका अर्डरहरूमा पोखरा, विराटनगर, नारायणगढ र बुटवलका लागि विशेष ढुवानी छुट उपलब्ध छ।" : "Orders over रु 25,000 qualify for subsidized freight to Pokhara, Biratnagar, Narayangarh, and Butwal.",
-    },
-  ];
+  const terms = commercialTerms?.length
+    ? commercialTerms
+    : DEFAULT_COMMERCIAL_TERMS;
 
   return (
     <main className="relative min-h-screen bg-neutral-950 text-neutral-100 pt-28 pb-16 sm:pt-32 px-4 sm:px-6 lg:px-6 xl:px-10 overflow-hidden">
@@ -77,52 +106,72 @@ export function PriceListPageClient({ products }: { products: PriceListProduct[]
         <div className="mx-auto max-w-3xl text-center space-y-5 pt-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1 text-xs font-bold tracking-[0.2em] text-amber-400 uppercase backdrop-blur-md">
             <Tag className="size-3.5" />
-            {language === "ne" ? "आधिकारिक २०२६ मूल्य दर सूची" : "Official 2026 Rate Schedule"}
+            {showDealershipCatalogue
+              ? language === "ne"
+                ? "आधिकारिक २०२६ मूल्य दर सूची"
+                : "Official 2026 Rate Schedule"
+              : language === "ne"
+                ? "आधिकारिक उत्पादन मूल्य सूची"
+                : "Official Product Price List"}
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            {language === "ne" ? "उत्पादन " : "Product "}
             <span className="gold-gradient-text">
-              {language === "ne" ? "मूल्य सूची तथा दर पत्र" : "Pricing & Rate Card"}
+              {showDealershipCatalogue
+                ? language === "ne"
+                  ? "मूल्य सूची तथा दर पत्र"
+                  : "Pricing & Rate Card"
+                : language === "ne"
+                  ? "उत्पादन मूल्य"
+                  : "Product Pricing"}
             </span>
           </h1>
           <p className="text-sm leading-relaxed text-neutral-300 sm:text-base max-w-2xl mx-auto">
-            {language === "ne"
-              ? "गुरु बल्बका प्रमाणित एलईडी उत्पादनहरूका लागि पारदर्शी खुद्रा मूल्य, अधिकृत डिलर नाफा दर, र थोक अर्डर दर सूची।"
-              : "Transparent retail pricing, verified authorized dealer margins, and bulk volume contract rates for certified Guru Bulbs LED products."}
+            {showDealershipCatalogue
+              ? language === "ne"
+                ? "गुरु बल्बका प्रमाणित एलईडी उत्पादनहरूका लागि पारदर्शी खुद्रा मूल्य, अधिकृत डिलर नाफा दर, र थोक अर्डर दर सूची।"
+                : "Transparent retail pricing, verified authorized dealer margins, and bulk volume contract rates for certified Guru Bulbs LED products."
+              : language === "ne"
+                ? "गुरु बल्बका प्रमाणित एलईडी उत्पादनहरूको मूल्य खोज्नुहोस् र पूरा मूल्य सूची हेर्नुहोस्।"
+                : "Search pricing for certified Guru Bulbs LED products and browse the complete price list."}
           </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
-            <Link
-              href={getLocalizedHref("/contact")}
-              className={buttonVariants({ variant: "brand", size: "cta-lg" })}
-            >
-              <FileText className="size-4" />
-              {language === "ne" ? "आधिकारिक PDF दर पत्र अनुरोध गर्नुहोस्" : "Request Official PDF Quotation"}
-            </Link>
-          </div>
+          {showDealershipCatalogue && (
+            <div className="pt-2 flex flex-wrap justify-center gap-3">
+              <Link
+                href={getLocalizedHref("/contact")}
+                className={buttonVariants({ variant: "brand", size: "cta-lg" })}
+              >
+                <FileText className="size-4" />
+                {language === "ne"
+                  ? "आधिकारिक PDF दर पत्र अनुरोध गर्नुहोस्"
+                  : "Request Official PDF Quotation"}
+              </Link>
+            </div>
+          )}
         </div>
 
-        {/* TIER CARDS */}
-        <div className="grid gap-6 sm:grid-cols-3">
-          {tiers.map((item) => (
-            <div
-              key={item.tier}
-              className={`rounded-3xl border ${item.borderCls} ${item.bgCls} p-6 backdrop-blur-xl space-y-2`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-neutral-400">
-                  {item.tier}
-                </span>
-                <Badge className={`text-[10px] ${item.badgeCls}`}>
-                  {item.badge}
-                </Badge>
+        {showDealershipCatalogue && (
+          <div className="grid gap-6 sm:grid-cols-3">
+            {tiers.map((item) => (
+              <div
+                key={item.tier}
+                className={`rounded-3xl border ${item.borderCls} ${item.bgCls} p-6 backdrop-blur-xl space-y-2`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold uppercase text-neutral-400">
+                    {item.tier}
+                  </span>
+                  <Badge className={`text-[10px] ${item.badgeCls}`}>
+                    {item.badge}
+                  </Badge>
+                </div>
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-white">{item.title}</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* DYNAMIC TABLE */}
         <PriceListTable products={products} />
@@ -131,44 +180,64 @@ export function PriceListPageClient({ products }: { products: PriceListProduct[]
         <div className="rounded-[32px] border border-amber-500/25 bg-neutral-900/70 p-8 sm:p-10 backdrop-blur-2xl space-y-6">
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-400">
             <Info className="size-4" />{" "}
-            {language === "ne" ? "व्यावसायिक सर्तहरू र वारेन्टी ग्यारेन्टी" : "Commercial Terms & Warranty Guarantees"}
+            {language === "ne"
+              ? commercialTermsTitleNe || "व्यावसायिक सर्तहरू र वारेन्टी ग्यारेन्टी"
+              : commercialTermsTitle || "Commercial Terms & Warranty Guarantees"}
           </div>
           <div className="grid gap-6 sm:grid-cols-3 text-xs text-neutral-300 leading-relaxed">
-            {commercialTerms.map((item) => (
-              <div key={item.title} className="space-y-1.5">
-                <div className="flex items-center gap-2 font-bold text-white">
-                  <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
-                  {item.title}
+            {terms.map((item, index) => {
+              const fallback = DEFAULT_COMMERCIAL_TERMS[index];
+              const title =
+                language === "ne"
+                  ? item.titleNe || item.title || fallback?.titleNe
+                  : item.title || fallback?.title;
+              const description =
+                language === "ne"
+                  ? item.descriptionNe ||
+                    item.description ||
+                    fallback?.descriptionNe
+                  : item.description || fallback?.description;
+
+              return (
+                <div
+                  key={item._key ?? `${item.title ?? "term"}-${index}`}
+                  className="space-y-1.5"
+                >
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
+                    {title}
+                  </div>
+                  <p className="text-neutral-400">{description}</p>
                 </div>
-                <p className="text-neutral-400">{item.body}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        {/* CTA */}
-        <div className="rounded-[32px] border border-amber-500/30 bg-neutral-900 p-8 sm:p-10 text-center space-y-4 shadow-2xl">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            {t("customQuoteTitle")}
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
-            {t("customQuoteDesc")}
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link
-              href={getLocalizedHref("/contact")}
-              className={buttonVariants({ variant: "brand", size: "cta-lg" })}
-            >
-              {t("contactSalesTeam")} <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              href={getLocalizedHref("/dealership")}
-              className={buttonVariants({ variant: "brandOutline", size: "cta-lg" })}
-            >
-              {t("registerAsDealer")}
-            </Link>
+        {showDealershipCatalogue && (
+          <div className="rounded-[32px] border border-amber-500/30 bg-neutral-900 p-8 sm:p-10 text-center space-y-4 shadow-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              {t("customQuoteTitle")}
+            </h2>
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
+              {t("customQuoteDesc")}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 pt-2">
+              <Link
+                href={getLocalizedHref("/contact")}
+                className={buttonVariants({ variant: "brand", size: "cta-lg" })}
+              >
+                {t("contactSalesTeam")} <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href={getLocalizedHref("/dealership")}
+                className={buttonVariants({ variant: "brandOutline", size: "cta-lg" })}
+              >
+                {t("registerAsDealer")}
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </main>
   );

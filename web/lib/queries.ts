@@ -46,7 +46,8 @@ const productCardFields = groq`
 
   category->{
     title,
-    slug
+    slug,
+    code
   },
 
   variants[]{

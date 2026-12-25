@@ -118,7 +118,7 @@ export function DealershipPageClient() {
               {t("dealershipEnquiry")} <ArrowRight className="size-4" />
             </Link>
             <Link
-              href={getLocalizedHref("/price-list")}
+              href={getLocalizedHref("/price-list?view=dealership-catalogue")}
               className={buttonVariants({ variant: "brandOutline", size: "cta-lg" })}
             >
               {t("viewWholesaleCat")}

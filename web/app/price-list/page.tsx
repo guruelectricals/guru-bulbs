@@ -5,6 +5,7 @@ import { sanityFetch } from "@/lib/fetch";
 import { groq } from "next-sanity";
 import { constructMetadata } from "@/lib/seo";
 import { PriceListPageClient } from "@/components/pages/price-list-page";
+import { getSettings } from "@/services/settings.service";
 
 export const revalidate = 60;
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = constructMetadata({
 
 // Dedicated price-list query – fetches all variant columns from Sanity
 const priceListQuery = groq`
-  *[_type == "product"] | order(category->displayOrder asc, displayOrder asc) {
+  *[_type == "product"] | order(category->code asc, displayOrder asc) {
     _id,
     title,
     productCode,
@@ -46,8 +47,16 @@ const priceListQuery = groq`
   }
 `;
 
-export default async function PriceListPage() {
-  const rawProducts = await sanityFetch<any[]>(priceListQuery).catch(() => []);
+export default async function PriceListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const { view } = await searchParams;
+  const [rawProducts, settings] = await Promise.all([
+    sanityFetch<any[]>(priceListQuery).catch(() => []),
+    getSettings(),
+  ]);
 
   const products: PriceListProduct[] = rawProducts.map((p) => ({
     _id: p._id,
@@ -75,5 +84,13 @@ export default async function PriceListPage() {
       : [],
   }));
 
-  return <PriceListPageClient products={products} />;
+  return (
+    <PriceListPageClient
+      products={products}
+      showDealershipCatalogue={view === "dealership-catalogue"}
+      commercialTermsTitle={settings?.commercialTermsTitle}
+      commercialTermsTitleNe={settings?.commercialTermsTitleNe}
+      commercialTerms={settings?.commercialTerms}
+    />
+  );
 }
